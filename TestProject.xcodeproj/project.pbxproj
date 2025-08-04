@@ -67,6 +67,8 @@
 		4ECE51D92E3CEB3F007A3F0E /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 4ECE51D82E3CEB3F007A3F0E /* GoogleSignIn */; };
 		4ECE51DB2E3CEB3F007A3F0E /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4ECE51DA2E3CEB3F007A3F0E /* GoogleSignInSwift */; };
 		4ECE51DD2E3CEBEA007A3F0E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE51DC2E3CEBEA007A3F0E /* GoogleService-Info.plist */; };
+		4ECE52392E408EE3007A3F0E /* TableScrollAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE52382E408EE3007A3F0E /* TableScrollAnimator.swift */; };
+		4ECE523C2E409038007A3F0E /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 4ECE523B2E409038007A3F0E /* Kingfisher */; };
 		5DC8FE167C502DAD4415CFDA /* Pods_TestProjectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1FFF24FCCD0DBD1C221E026 /* Pods_TestProjectTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -157,6 +159,7 @@
 		4ECE51CD2E3CDE5F007A3F0E /* LoginTextfieldInsideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginTextfieldInsideView.swift; sourceTree = "<group>"; };
 		4ECE51DC2E3CEBEA007A3F0E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4ECE51E02E3CEC76007A3F0E /* TestProject.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TestProject.entitlements; sourceTree = "<group>"; };
+		4ECE52382E408EE3007A3F0E /* TableScrollAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableScrollAnimator.swift; sourceTree = "<group>"; };
 		519F9C215290686FECEA944F /* Pods-TestProject.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestProject.release.xcconfig"; path = "Target Support Files/Pods-TestProject/Pods-TestProject.release.xcconfig"; sourceTree = "<group>"; };
 		93A8363735283CB4EB15D67C /* Pods-TestProject.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestProject.debug.xcconfig"; path = "Target Support Files/Pods-TestProject/Pods-TestProject.debug.xcconfig"; sourceTree = "<group>"; };
 		9A4034670C4464835CE4E9B1 /* Pods-TestProject-TestProjectUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestProject-TestProjectUITests.release.xcconfig"; path = "Target Support Files/Pods-TestProject-TestProjectUITests/Pods-TestProject-TestProjectUITests.release.xcconfig"; sourceTree = "<group>"; };
@@ -188,6 +191,7 @@
 				4ECE51DB2E3CEB3F007A3F0E /* GoogleSignInSwift in Frameworks */,
 				4EBDF28F2E39F800006B06B6 /* Alamofire in Frameworks */,
 				4ECE51D92E3CEB3F007A3F0E /* GoogleSignIn in Frameworks */,
+				4ECE523C2E409038007A3F0E /* Kingfisher in Frameworks */,
 				4ECE51AB2E3C8C5C007A3F0E /* FirebaseCore in Frameworks */,
 				4ECE51B02E3C8DDD007A3F0E /* FirebaseMessaging in Frameworks */,
 				4ECE51A92E3C8C53007A3F0E /* FirebaseAI in Frameworks */,
@@ -496,6 +500,7 @@
 			isa = PBXGroup;
 			children = (
 				4EBDF2BF2E3A0D7C006B06B6 /* NewsCell.swift */,
+				4ECE52382E408EE3007A3F0E /* TableScrollAnimator.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -642,6 +647,7 @@
 				4ECE51CB2E3CDCAD007A3F0E /* FirebaseAuth */,
 				4ECE51D82E3CEB3F007A3F0E /* GoogleSignIn */,
 				4ECE51DA2E3CEB3F007A3F0E /* GoogleSignInSwift */,
+				4ECE523B2E409038007A3F0E /* Kingfisher */,
 			);
 			productName = TestProject;
 			productReference = 4EBDF1E62E38AF79006B06B6 /* TestProject.app */;
@@ -728,6 +734,7 @@
 				4EBDF2E12E3B3954006B06B6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				4ECE51AC2E3C8CD7007A3F0E /* XCRemoteSwiftPackageReference "lottie-ios" */,
 				4ECE51D72E3CEB3F007A3F0E /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				4ECE523A2E409038007A3F0E /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4EBDF1E72E38AF79006B06B6 /* Products */;
@@ -852,6 +859,7 @@
 				4ECE51B52E3C9E7E007A3F0E /* ProfileNameView.swift in Sources */,
 				4EBDF2C72E3A3ED0006B06B6 /* NotiCollectionView.swift in Sources */,
 				4EBDF23B2E38B242006B06B6 /* HomeHeaderView.swift in Sources */,
+				4ECE52392E408EE3007A3F0E /* TableScrollAnimator.swift in Sources */,
 				4EBDF2462E38B411006B06B6 /* UICustomView.swift in Sources */,
 				4EBDF2642E3907A8006B06B6 /* FooterTabStackview.swift in Sources */,
 				4ECE51CE2E3CDE5F007A3F0E /* LoginTextfieldInsideView.swift in Sources */,
@@ -1265,6 +1273,14 @@
 				minimumVersion = 9.0.0;
 			};
 		};
+		4ECE523A2E409038007A3F0E /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.5.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1307,6 +1323,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4ECE51D72E3CEB3F007A3F0E /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignInSwift;
+		};
+		4ECE523B2E409038007A3F0E /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4ECE523A2E409038007A3F0E /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

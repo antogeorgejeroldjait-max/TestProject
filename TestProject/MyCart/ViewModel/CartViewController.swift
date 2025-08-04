@@ -8,6 +8,7 @@
 import Foundation
 import UIKit
 import Lottie
+import Kingfisher
 
 class CartViewController : BaseViewController {
     
@@ -46,19 +47,21 @@ class CartViewController : BaseViewController {
     
     private func setUptableView(){
         
-        view.addSubview(tableView)
-        tableView.delegate = self
-        tableView.dataSource = self
+        view.addSubview(cartTableView)
+        cartTableView.delegate = self
+        cartTableView.dataSource = self
+        
+//        self.cartTableView.reloadData()
+
         
         // Layout constraints (full screen)
         NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: customNavBar.topAnchor),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+            cartTableView.topAnchor.constraint(equalTo: customNavBar.bottomAnchor),
+            cartTableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            cartTableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            cartTableView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
         
-        showLoadingIndicator()
             
             // Simulate loading completion after 2 seconds
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
@@ -66,24 +69,41 @@ class CartViewController : BaseViewController {
             }
     }
     
-        func getResponse() {
-                network.fetchTopHeadlines { [weak self] response in
-                    DispatchQueue.main.async {
-                        guard let self = self else { return }
-                        if let articles = response?.articles {
-                            self.articles = articles
-                            self.tableView.reloadData()
-                        } else {
-                            print ("is not working")
-                        }
-                        
-                    }
+    func getResponse() {
+        showLoadingIndicator()
+        
+        network.fetchTopHeadlines { [weak self] response in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+
+                if let articles = response?.articles {
+                    self.hideLoadingIndicator()
+                    self.articles = articles
+                    self.cartTableView.reloadData()
+                } else {
+                    print("🚫 Failed to load articles")
+                    self.showLoadingIndicator()
                 }
             }
+        }
+    }
+
 
 }
 
 extension CartViewController : UITableViewDelegate, UITableViewDataSource {
+    
+    func willDisplay(_ tableView: UITableView, cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        let animator = TableScrollAnimator(
+            duration: 0.2,
+            delay: 0.2,
+            damping: 2,
+            velocity: 2,
+            animationOptions: .curveEaseInOut
+        )
+        animator.animate(cell: cell, in: tableView)
+    }
+    
     // Number of rows equals number of articles
        func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
            return articles.count
@@ -98,8 +118,13 @@ extension CartViewController : UITableViewDelegate, UITableViewDataSource {
            let article = articles[indexPath.row]
            cell.configure(with: article)  // ✅ Properly configures your custom cell
            cell.titleLabel.text = article.title
-           cell.thumbnailImageView.image = UIImage(named: article.urlToImage ?? "")
-
+           
+           if let urlString = article.urlToImage, let url = URL(string: urlString){
+               cell.thumbnailImageView.kf.setImage(with: url)
+           }else{
+               cell.thumbnailImageView.image = UIImage(named: article.urlToImage ?? "")
+           }
+           
            cell.accessoryType = .disclosureIndicator
            
            return cell
@@ -125,7 +150,7 @@ extension CartViewController{
         animationView.loopMode = .loop
         animationView.contentMode = .scaleAspectFit
         animationView.backgroundColor = UIColor.black.withAlphaComponent(0.4)
-        
+
         view.addSubview(animationView)
         NSLayoutConstraint.activate([
             animationView.centerXAnchor.constraint(equalTo: view.centerXAnchor),

@@ -10,12 +10,10 @@ import UIKit
 import Alamofire
 
 class NewsApiService {
-    
     func fetchTopHeadlines(completion: @escaping (NewsResponse?) -> Void) {
         let fullUrl = "\(ApiConstants.newsUrl)\(ApiConstants.newsApiKey)"
 
-        AwsSignatureNetwork.shared.post(
-            NewsRequest(),
+        AwsSignatureNetwork.shared.get(
             url: fullUrl,
             isLoaderRequired: true,
             responseModelType: NewsResponse.self

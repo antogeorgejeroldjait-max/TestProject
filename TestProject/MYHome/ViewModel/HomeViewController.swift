@@ -67,7 +67,6 @@ class HomeViewController: UIViewController {
         
         view.backgroundColor = .white //
         
-        showLoadingIndicator()
             
             // Simulate loading completion after 2 seconds
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
@@ -169,6 +168,11 @@ class HomeViewController: UIViewController {
             bottomGirdView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -20)
         ])
 
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        showLoadingIndicator()
     }
     
     @objc func dismissKeyboard() {
